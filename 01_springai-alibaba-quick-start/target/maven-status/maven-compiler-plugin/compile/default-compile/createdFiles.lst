@@ -1,0 +1,9 @@
+com\future\springai\quick\controller\CustomChatMemoryController.class
+com\future\springai\quick\advisor\SGCallAdvisor2.class
+com\future\springai\quick\model\Book.class
+com\future\springai\quick\advisor\SimpleMessageChatMemoryAdvisor.class
+com\future\springai\quick\controller\ZhipuAiChatClientController.class
+com\future\springai\quick\QuickApplication.class
+com\future\springai\quick\advisor\SGCallAdvisor1.class
+com\future\springai\quick\controller\FrameworkChatMemoryController.class
+com\future\springai\quick\controller\ZhipuAiChatModelController.class

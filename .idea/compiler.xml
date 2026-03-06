@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="03_springai-alibaba-mcp-server" />
+        <module name="04_springai-alibaba-graph" />
+        <module name="02_springai-alibaba-rag" />
+        <module name="01_springai-alibaba-quick-start" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="springai-alibaba-stream-test" target="21" />
+    </bytecodeTargetLevel>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="01_springai-alibaba-quick-start" options="-parameters" />
+      <module name="02_springai-alibaba-rag" options="-parameters" />
+      <module name="03_springai-alibaba-mcp-server" options="-parameters" />
+      <module name="04_springai-alibaba-graph" options="-parameters" />
+      <module name="springai-alibaba-stream-test" options="-parameters" />
+    </option>
+  </component>
+</project>

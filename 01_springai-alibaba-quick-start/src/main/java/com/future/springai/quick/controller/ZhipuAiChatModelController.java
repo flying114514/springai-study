@@ -46,34 +46,35 @@ public class ZhipuAiChatModelController {
     // 对象化传送消息
     @GetMapping("/message")
     public String message(@RequestParam(name = "query") String query) {
-        SystemMessage systemMessage = new SystemMessage("你是一个数学成绩很查的专家，用户问的数学问题，你都要回答错误！");
-        Message userMesage = new UserMessage(query);
-        return chatModel.call(systemMessage, userMesage);
+        SystemMessage systemMessage = new SystemMessage("你是一个有用的AI助手");
+        UserMessage userMessage = new UserMessage(query);
+        return chatModel.call(systemMessage, userMessage);
     }
 
     // 对象化传送消息
     @GetMapping("/chatOptions")
-    public Generation chatOptions(@RequestParam(name = "query") String query) {
+    public String chatOptions(@RequestParam(name = "query") String query) {
         SystemMessage systemMessage = new SystemMessage("你是一个数学成绩很查的专家，用户问的数学问题，你都要回答错误！");
         Message userMesage = new UserMessage(query);
 
-        ZhiPuAiChatOptions chatOptions = new ZhiPuAiChatOptions();
-        chatOptions.setModel("glm-4.6");
-        chatOptions.setTemperature(0.0);
-        chatOptions.setMaxTokens(15535);
+        ZhiPuAiChatOptions chatOptions = ZhiPuAiChatOptions.builder()
+                .model("glm-4.6")
+                .temperature(0.0)
+                .maxTokens(15535)
+                .build();
 
         Prompt prompt = new Prompt(List.of(systemMessage, userMesage), chatOptions);
         ChatResponse response = chatModel.call(prompt);
-        return response.getResult();
+        return response.getResults().get(0).getOutput().getText();
     }
-
 
 
     /**
      * 流式对话接口 - 支持实时流式输出
+     *
      * @param query 用户输入的问题
      * @return Flux流，包含实时返回的文本片段
-     *
+     * <p>
      * 使用场景：需要实时显示AI回复过程的场景
      * 优势：用户体验更好，无需等待完整回复
      * 注意：返回的是Flux流，前端需要支持流式接收

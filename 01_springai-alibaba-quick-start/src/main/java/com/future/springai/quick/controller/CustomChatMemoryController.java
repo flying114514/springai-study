@@ -37,13 +37,12 @@ public class CustomChatMemoryController {
      * 自定义记忆聊天接口
      * 使用自定义的SimpleMessageChatMemoryAdvisor实现记忆管理
      *
-     * @param query 用户输入的问题
+     * @param query          用户输入的问题
      * @param conversationId 会话ID，用于区分不同的对话会话
      * @return AI模型的回复内容
-     *
      * @apiNote 适用于需要特殊记忆处理逻辑的场景
-     *          优势：灵活性高，可完全自定义记忆策略
-     *          适用场景：特殊的记忆清理规则、跨会话记忆、记忆持久化等
+     * 优势：灵活性高，可完全自定义记忆策略
+     * 适用场景：特殊的记忆清理规则、跨会话记忆、记忆持久化等
      * @example GET /custom/memory/chat?query=你好&conversationId=123
      */
     @GetMapping("/chat")
@@ -63,9 +62,9 @@ public class CustomChatMemoryController {
      * 带参数的自定义记忆聊天接口
      * 可传递额外的参数给自定义记忆顾问
      *
-     * @param query 用户输入的问题
+     * @param query          用户输入的问题
      * @param conversationId 会话ID
-     * @param memorySize 记忆大小限制（可选）
+     * @param memorySize     记忆大小限制（可选）
      * @return AI模型的回复内容
      */
     @GetMapping("/chat/advanced")
@@ -88,4 +87,6 @@ public class CustomChatMemoryController {
                 .call()
                 .content();
     }
+
+
 }
